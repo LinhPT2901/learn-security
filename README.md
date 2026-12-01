@@ -25,3 +25,17 @@ Có thể đổi model Codex bằng biến `SECURITY_QA_MODEL`:
 ```bash
 SECURITY_QA_MODEL=gpt-5.6-terra node server.mjs
 ```
+
+## Lab demo lỗi bảo mật (ShopLab)
+
+Thư mục [`lab/`](lab/) là một app giả lập kiểu app Shopify (2 shop, admin, storefront, checkout, webhook, AI assistant, MCP server) **cố tình có lỗi** cho cả 70 bài. Mỗi bài có công tắc *vulnerable / fixed* để so actual với expected an toàn.
+
+```bash
+cd lab
+npm install
+npm start
+```
+
+Mở `http://127.0.0.1:4174/lab`. Trong trang học (`index.html`), mỗi bài có nút **Mở bài NN trên lab demo**. Hướng dẫn chi tiết, tài khoản test và kịch bản demo theo buổi: [`lab/README.md`](lab/README.md).
+
+> Lab chỉ lắng nghe trên `127.0.0.1`. Không deploy ra internet, không dùng dữ liệu thật.

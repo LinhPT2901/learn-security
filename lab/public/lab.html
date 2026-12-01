@@ -1,0 +1,27 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab dashboard · ShopLab</title><link rel="stylesheet" href="/static/style.css">
+<style>
+.layout{display:grid;grid-template-columns:330px 1fr;gap:18px}.list{max-height:calc(100vh - 190px);overflow:auto;padding-right:4px}
+.item{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:14px}.item:hover,.item.active{background:#efe1d3}
+.item b{font-family:ui-monospace,monospace;font-size:12px;min-width:22px}.item .t{flex:1}.sess{margin:14px 0 4px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.tabs button.active{background:var(--accent);color:#fff}
+.steps li{margin-bottom:6px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}.dot.v{background:var(--bad)}.dot.f{background:var(--ok)}.dot.n{background:#c9b6a5}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.list{max-height:none}}
+</style></head><body>
+<header class="topnav"><a href="/lab" class="brand">ShopLab<small>vuln lab</small></a>
+<nav><a href="/lab">Lab</a><a href="/admin">Admin</a><a href="/store/alpha">Store Alpha</a><a href="/store/beta">Store Beta</a><a href="/checkout/alpha">Checkout</a><a href="/assistant">Assistant</a><a href="/mcp/inspector">MCP Inspector</a><a href="/harness">Agent harness</a></nav></header>
+<main class="wrap">
+<div class="warn">App này <b>cố tình có lỗi bảo mật</b>. Chỉ chạy trên 127.0.0.1, chỉ dùng tài khoản test. Mỗi bài có công tắc <span class="pill bad">vulnerable</span> / <span class="pill ok">fixed</span> để so actual với expected an toàn.</div>
+<div class="tabs" style="margin-top:14px">
+<button class="btn-alt active" data-tab="lessons">Bài học</button><button class="btn-alt" data-tab="log">App log</button><button class="btn-alt" data-tab="outbox">Email outbox</button><button class="btn-alt" data-tab="collector">Collector (attacker)</button><button class="btn-alt" data-tab="accounts">Tài khoản test</button>
+<span style="flex:1"></span>
+<select id="sessSel"><option value="">Mọi buổi</option><option value="1">Buổi 1</option><option value="2">Buổi 2</option><option value="3">Buổi 3</option><option value="4">Buổi 4</option></select>
+<button class="btn-alt" id="allVuln">Tất cả → vulnerable</button><button class="btn-alt" id="allFixed">Tất cả → fixed</button><button class="btn" id="reset">Reset dữ liệu</button>
+</div>
+<section id="tab-lessons" class="layout"><div class="card list" id="list"></div><div id="detail"></div></section>
+<section id="tab-log" hidden><div class="card"><div class="row"><h3>App log (như log server mà ops/dev đọc)</h3><button class="btn-alt" id="clearLog">Xóa log</button></div><pre id="log"></pre></div></section>
+<section id="tab-outbox" hidden><div class="card"><h3>Email đã gửi (outbox)</h3><div id="outbox"></div></div></section>
+<section id="tab-collector" hidden><div class="card"><div class="row"><h3>Collector – server của attacker nhận được gì</h3><button class="btn-alt" id="clearCol">Xóa</button></div><div id="collector"></div></div></section>
+<section id="tab-accounts" hidden><div class="card" id="accounts"></div></section>
+</main>
+<script src="/static/lab.js"></script></body></html>

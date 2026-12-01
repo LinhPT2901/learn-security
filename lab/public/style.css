@@ -1,0 +1,19 @@
+:root{--ink:#29160f;--muted:#77645b;--paper:#f6eee4;--card:#fffaf2;--line:#ddcbbb;--accent:#d85212;--dark:#30150b;--ok:#1f7a4d;--bad:#bd3c28}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}h1,h2,h3{line-height:1.2}h1{font-size:26px;margin:8px 0 16px}h2{font-size:20px}h3{font-size:16px;margin:0 0 8px}
+.topnav{display:flex;gap:24px;align-items:center;background:var(--dark);color:#fff;padding:10px 24px;flex-wrap:wrap}
+.topnav nav{display:flex;gap:14px;flex-wrap:wrap}.topnav a{color:#f4d9c4;text-decoration:none;font-size:14px}.topnav a:hover{color:#fff}
+.brand{font-weight:700;font-size:18px;color:#fff!important}.brand small{font-weight:400;font-size:11px;margin-left:6px;color:#f4b078;text-transform:uppercase;letter-spacing:.08em}
+.wrap{max-width:1180px;margin:0 auto;padding:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.btn,.btn-alt{display:inline-block;border:0;border-radius:8px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
+.btn{background:var(--accent);color:#fff}.btn-alt{background:#efe1d3;color:var(--ink)}.btn:disabled{opacity:.5}
+input,select,textarea{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:100%}
+textarea{width:100%;min-height:90px}label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;background:#efe1d3}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.pill.ok{background:#d9efe3}.pill.bad{background:#f6d6cf}
+.mono,pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+pre{background:#2a1a12;color:#f6e7da;padding:12px;border-radius:8px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.muted{color:var(--muted)}.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.warn{background:#fff1d6;border:1px solid #f1c27d;border-radius:10px;padding:10px 14px}

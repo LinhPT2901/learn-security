@@ -1,0 +1,14 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout · ShopLab</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header class="topnav"><a href="/lab" class="brand">ShopLab<small>vuln lab</small></a><nav><a href="/lab">Lab</a><a href="/admin">Admin</a></nav></header>
+<main class="wrap"><h1>Checkout nhiều bước</h1>
+<p class="muted">Buyer không cần đăng nhập. Mỗi bước gọi một API riêng: tạo checkout → shipping → (mã giảm giá) → payment → complete. Mở DevTools &gt; Network để xem và sửa request.</p>
+<form id="cart" class="card"><h3>1. Giỏ hàng</h3><div id="items"></div>
+<label>Email</label><input id="email" value="buyer@example.test"><p><button class="btn">Tạo checkout</button></p></form>
+<div class="card"><h3>2–5. Các bước</h3><div class="row">
+<button class="btn-alt" data-step="shipping">2. Shipping</button>
+<input id="code" placeholder="SINGLE1" size="10"><button class="btn-alt" data-step="discount">3. Áp mã</button>
+<input id="card" value="4242424242424242" size="18"><button class="btn-alt" data-step="payment">4. Thanh toán</button>
+<button class="btn" data-step="complete">5. Hoàn tất</button></div></div>
+<pre id="out">Chưa có checkout.</pre></main>
+<script src="/static/checkout.js"></script></body></html>
