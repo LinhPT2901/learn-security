@@ -1,0 +1,35 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiến trúc ShopLab</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header class="topnav"><a href="/lab" class="brand">ShopLab<small>vuln lab</small></a><nav><a href="/lab">Lab</a><a href="/lab/worksheets">Worksheets</a></nav></header>
+<main class="wrap"><h1>Kiến trúc ShopLab (bài 01, 06, 65)</h1>
+<p>ShopLab mô phỏng một app Shopify nhiều shop. Đường nét đứt màu cam là <b>trust boundary</b>: dữ liệu đi qua đó phải được kiểm tra lại.</p>
+<div class="card"><svg viewBox="0 0 980 470" width="100%" role="img" aria-label="Sơ đồ kiến trúc ShopLab" font-family="system-ui" font-size="13">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#77645b"/></marker></defs>
+<g fill="#fffaf2" stroke="#29160f">
+<rect x="20" y="40" width="170" height="70" rx="10"/><rect x="20" y="170" width="170" height="70" rx="10"/><rect x="20" y="300" width="170" height="70" rx="10"/>
+<rect x="390" y="150" width="200" height="110" rx="10"/><rect x="390" y="330" width="200" height="70" rx="10"/>
+<rect x="760" y="40" width="190" height="70" rx="10"/><rect x="760" y="170" width="190" height="70" rx="10"/><rect x="760" y="300" width="190" height="70" rx="10"/></g>
+<g fill="#29160f" text-anchor="middle">
+<text x="105" y="70" font-weight="700">Merchant (Admin UI)</text><text x="105" y="90">/admin · browser</text>
+<text x="105" y="200" font-weight="700">Buyer (Storefront)</text><text x="105" y="220">/store · /checkout</text>
+<text x="105" y="330" font-weight="700">AI client / Agent</text><text x="105" y="350">/assistant · /harness</text>
+<text x="490" y="185" font-weight="700">ShopLab server</text><text x="490" y="205">REST API /api · OAuth</text><text x="490" y="225">MCP /mcp · webhooks</text><text x="490" y="245" fill="#77645b">auth, authz, validate</text>
+<text x="490" y="362" font-weight="700">SQLite + file uploads</text><text x="490" y="382">data/lab.db · data/uploads</text>
+<text x="855" y="70" font-weight="700">Shopify (giả lập)</text><text x="855" y="90">webhook ký HMAC</text>
+<text x="855" y="200" font-weight="700">Partner / MCP bên thứ ba</text><text x="855" y="220">/oauth · /thirdparty-mcp</text>
+<text x="855" y="330" font-weight="700">CDN script</text><text x="855" y="350">/cdn/widget.js</text></g>
+<g stroke="#77645b" stroke-width="1.6" fill="none" marker-end="url(#a)">
+<path d="M190 75 L390 175"/><path d="M190 205 L390 205"/><path d="M190 335 L390 235"/><path d="M490 260 L490 330"/>
+<path d="M760 75 L590 175"/><path d="M590 205 L760 205"/><path d="M760 335 C 400 440 250 300 190 230"/></g>
+<g stroke="#d85212" stroke-width="2.5" stroke-dasharray="8 6"><path d="M290 20 L290 450"/><path d="M690 20 L690 450"/><path d="M380 300 L600 300"/></g>
+<g fill="#d85212" font-weight="700"><text x="300" y="36">B1: browser → server</text><text x="700" y="36">B2: server ↔ bên ngoài</text><text x="606" y="304">B3: server → DB/file</text></g>
+</svg></div>
+<div class="grid2">
+<div class="card"><h3>Luồng ví dụ: merchant nhập label → buyer thấy trên storefront</h3><ol>
+<li>Merchant nhập label ở <code>/admin/products</code> → request <code>PUT /api/products/:id</code> (qua B1).</li>
+<li>Server lưu vào SQLite (qua B3).</li><li>Storefront đọc lại và render vào HTML, attribute, JS, email, CSV (dữ liệu quay lại browser của buyer qua B1).</li>
+<li>AI assistant đọc mô tả sản phẩm làm context (dữ liệu đi vào model).</li></ol></div>
+<div class="card"><h3>Câu hỏi cho lớp</h3><ul><li>Dữ liệu buyer nhập ở checkout đi qua mấy boundary trước khi vào DB?</li>
+<li>Control nào nằm ở client, control nào ở server? Cái nào QA bỏ qua được bằng DevTools?</li>
+<li>Ở mỗi boundary, đặt 6 câu hỏi STRIDE: Spoofing, Tampering, Repudiation, Information disclosure, DoS, Elevation of privilege.</li></ul></div></div>
+</main></body></html>

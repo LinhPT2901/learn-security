@@ -1,0 +1,17 @@
+{
+  "name": "security-qa-vuln-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lab cố tình có lỗi bảo mật để demo khóa Security QA. CHỈ chạy local.",
+  "type": "module",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node --no-warnings src/server.js",
+    "reset": "node --no-warnings src/db.js --reset",
+    "regress": "node --no-warnings scripts/regress.js",
+    "eval": "node --no-warnings scripts/eval.js"
+  },
+  "dependencies": {
+    "express": "4.21.2"
+  }
+}

@@ -1,0 +1,40 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worksheets · ShopLab</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header class="topnav"><a href="/lab" class="brand">ShopLab<small>vuln lab</small></a><nav><a href="/lab">Lab</a><a href="/lab/architecture">Kiến trúc</a></nav></header>
+<main class="wrap"><h1>Worksheets dùng chính ShopLab</h1>
+<div class="card" id="w05"><h3>05 · Mô hình rủi ro</h3><table class="tbl"><tr><th>Asset</th><th>Actor</th><th>Threat</th><th>Vulnerability</th><th>Impact</th></tr>
+<tr><td>Ghi chú riêng của owner</td><td>Staff cùng shop</td><td>Đọc ghi chú không phải của mình</td><td>API <code>/api/notes/:id</code> chỉ kiểm tra shop (bài 13)</td><td>Lộ kế hoạch giá nội bộ</td></tr>
+<tr><td>Danh sách khách Beta</td><td>User shop Alpha</td><td>…</td><td>…</td><td>…</td></tr></table><p class="muted">Điền tiếp 3 dòng. Dòng nào thiếu asset, actor hoặc impact thì chưa phải rủi ro.</p></div>
+<div class="card" id="w07"><h3>07 · Security controls</h3><p>Đăng nhập <code>sam@alpha.test</code> (staff) → Admin › Tài khoản › "Quyền của tôi". Đánh dấu quyền thừa so với việc staff cần làm (soạn campaign nháp), rồi kiểm chứng: gọi <code>GET /api/customers/export</code> bằng tài khoản staff.</p>
+<table class="tbl"><tr><th>Control</th><th>Loại (ngăn / phát hiện / giảm tác động)</th><th>Nằm ở client hay server?</th></tr><tr><td>Ẩn menu Billing với staff</td><td></td><td></td></tr><tr><td>Khóa đăng nhập sau 5 lần sai</td><td></td><td></td></tr><tr><td>App log</td><td></td><td></td></tr><tr><td>CSP</td><td></td><td></td></tr></table></div>
+<div class="card" id="w08"><h3>08 · Bằng chứng kiểm thử</h3><table class="tbl"><tr><th>Ghi chép</th><th>Quan sát / Suy luận / Kết luận?</th><th>Kết quả đúng</th></tr>
+<tr><td>"Đã thử XSS ở label, không thấy alert → PASS"</td><td></td><td>INCONCLUSIVE: chưa xem DOM ở storefront, cart drawer, email</td></tr>
+<tr><td>"Logout xong UI về trang login → session đã hủy"</td><td></td><td>Chưa đủ: phải gửi lại request cũ</td></tr>
+<tr><td>"Webhook trả 200 khi sai chữ ký"</td><td></td><td>FAIL (có request/response)</td></tr>
+<tr><td>"Không có staging MCP để test"</td><td></td><td>BLOCKED</td></tr></table></div>
+<div class="card" id="w36"><h3>36 · Phân loại dữ liệu</h3><p>Mở <a href="/lab/api/schema">/lab/api/schema</a>. Với mỗi cột, ghi: Secret / PII / Nội bộ / Công khai, và API nào đang trả cột đó (ví dụ <code>/api/shop/members</code>).</p></div>
+<div class="card" id="w65"><h3>65 · STRIDE trên luồng label → storefront</h3><table class="tbl"><tr><th>Boundary</th><th>S</th><th>T</th><th>R</th><th>I</th><th>D</th><th>E</th><th>Test case</th></tr>
+<tr><td>Admin → API</td><td>Token cũ sau logout</td><td>Sửa shop_id trong body</td><td>Log thiếu actor</td><td>Response thừa field</td><td>page_size 100000</td><td>Staff gọi API owner</td><td></td></tr>
+<tr><td>API → Storefront</td><td></td><td>Label chứa HTML</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Storefront → AI</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table></div>
+<div class="card" id="w69"><h3>69 · Mẫu bug report bảo mật</h3><pre>Tiêu đề: [BOLA] Staff đọc được ghi chú riêng của owner qua GET /api/notes/:id
+Môi trường: ShopLab local, bài 13 = vulnerable, commit …
+Actor: sam@alpha.test (staff, shop alpha). Nạn nhân: anna@alpha.test (owner, cùng shop)
+Các bước:
+  1. Đăng nhập sam, gọi GET /api/notes → chỉ thấy #302
+  2. Gọi GET /api/notes/301
+Expected: 404 (hoặc 403), không trả nội dung
+Actual: 200, trả content "Kế hoạch tăng giá…"
+Bằng chứng: request/response (token đã che), thời điểm
+Impact: staff đọc/sửa được mọi ghi chú riêng trong shop
+Phạm vi đã thử: GET, PUT. Chưa thử: xóa (không có API)
+Độ tin cậy: cao (tái hiện 3/3)
+Severity đề xuất: Medium</pre></div>
+<div class="card" id="w70"><h3>70 · Release decision</h3><table class="tbl"><tr><th>Case</th><th>Kết quả</th><th>Đủ bằng chứng?</th><th>Quyết định</th></tr>
+<tr><td>Logout thu hồi token (bài 10)</td><td>PASS</td><td>Có request trước/sau</td><td></td></tr>
+<tr><td>XSS ở cart drawer (bài 18)</td><td>INCONCLUSIVE</td><td>Chỉ test HTML context</td><td></td></tr>
+<tr><td>Race mã giảm giá (bài 35)</td><td>FAIL · High</td><td>Có</td><td></td></tr>
+<tr><td>Prompt injection (bài 46)</td><td>FAIL 3/10</td><td>Có tỉ lệ</td><td></td></tr>
+<tr><td>Webhook GDPR (bài 38)</td><td>ACCEPTED RISK</td><td>Ghi tên người nhận rủi ro?</td><td></td></tr></table>
+<p class="muted">Quy tắc: partial evidence không được ghi thành PASS. Mỗi ACCEPTED RISK phải có người nhận và hạn xử lý.</p></div>
+</main></body></html>
